@@ -1,0 +1,14 @@
+﻿@model Movie
+
+@{
+    ViewData["Title"] = "Confirmation";
+}
+
+<div class="text-center">
+    <h1>Movie Added Successfully!</h1>
+    <br />
+    <p><strong>@Model.Title</strong> (@Model.Year) has been added to the collection.</p>
+    <br />
+    <a asp-action="AddMovie" asp-controller="Home" class="btn btn-primary">Add Another Movie</a>
+    <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">Back to Home</a>
+</div>

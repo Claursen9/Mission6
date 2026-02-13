@@ -1,0 +1,74 @@
+﻿@model Movie
+
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<h1>Add a Movie to the Collection</h1>
+<br />
+
+<form asp-action="AddMovie" asp-controller="Home" method="post">
+    <div class="mb-3">
+        <label asp-for="Category" class="form-label"></label>
+        <select asp-for="Category" class="form-control">
+            <option value="">-- Select Category --</option>
+            <option value="Action/Adventure">Action/Adventure</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Drama">Drama</option>
+            <option value="Family">Family</option>
+            <option value="Horror/Suspense">Horror/Suspense</option>
+            <option value="Miscellaneous">Miscellaneous</option>
+            <option value="Television">Television</option>
+        </select>
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" type="number" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Director" class="form-label"></label>
+        <input asp-for="Director" class="form-control" />
+        <span asp-validation-for="Director" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Rating" class="form-label"></label>
+        <select asp-for="Rating" class="form-control">
+            <option value="">-- Select Rating --</option>
+            <option value="G">G</option>
+            <option value="PG">PG</option>
+            <option value="PG-13">PG-13</option>
+            <option value="R">R</option>
+        </select>
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input asp-for="Edited" class="form-check-input" type="checkbox" />
+        <label asp-for="Edited" class="form-check-label">Edited?</label>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LentTo" class="form-label">Lent To</label>
+        <input asp-for="LentTo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <input asp-for="Notes" class="form-control" maxlength="25" />
+        <span asp-validation-for="Notes" class="text-danger"></span>
+        <small class="text-muted">Max 25 characters</small>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Movie</button>
+</form>
