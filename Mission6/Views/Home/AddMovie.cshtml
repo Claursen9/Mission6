@@ -9,18 +9,15 @@
 
 <form asp-action="AddMovie" asp-controller="Home" method="post">
     <div class="mb-3">
-        <label asp-for="Category" class="form-label"></label>
-        <select asp-for="Category" class="form-control">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId" class="form-control">
             <option value="">-- Select Category --</option>
-            <option value="Action/Adventure">Action/Adventure</option>
-            <option value="Comedy">Comedy</option>
-            <option value="Drama">Drama</option>
-            <option value="Family">Family</option>
-            <option value="Horror/Suspense">Horror/Suspense</option>
-            <option value="Miscellaneous">Miscellaneous</option>
-            <option value="Television">Television</option>
+            @foreach (var category in ViewBag.Categories)
+            {
+                <option value="@category.CategoryId">@category.CategoryName</option>
+            }
         </select>
-        <span asp-validation-for="Category" class="text-danger"></span>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
@@ -31,14 +28,13 @@
 
     <div class="mb-3">
         <label asp-for="Year" class="form-label"></label>
-        <input asp-for="Year" class="form-control" type="number" />
+        <input asp-for="Year" class="form-control" type="number" min="1888" />
         <span asp-validation-for="Year" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Director" class="form-label"></label>
         <input asp-for="Director" class="form-control" />
-        <span asp-validation-for="Director" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
@@ -50,12 +46,16 @@
             <option value="PG-13">PG-13</option>
             <option value="R">R</option>
         </select>
-        <span asp-validation-for="Rating" class="text-danger"></span>
     </div>
 
     <div class="mb-3 form-check">
         <input asp-for="Edited" class="form-check-input" type="checkbox" />
         <label asp-for="Edited" class="form-check-label">Edited?</label>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input asp-for="CopiedToPlex" class="form-check-input" type="checkbox" />
+        <label asp-for="CopiedToPlex" class="form-check-label">Copied to Plex?</label>
     </div>
 
     <div class="mb-3">
@@ -70,5 +70,6 @@
         <small class="text-muted">Max 25 characters</small>
     </div>
 
-    <button type="submit" class="btn btn-primary">Add Movie</button>
+    <button type="submit" class="btn btn-success">Add Movie</button>
+    <a asp-action="ViewMovies" class="btn btn-secondary">Cancel</a>
 </form>
